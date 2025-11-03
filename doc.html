@@ -2,230 +2,211 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <title>12 Ejercicios en JS - Mario Choquecota</title>
+  <title>Ejercicios Interactivos JS</title>
+  <style>
+    body { font-family: Arial; margin: 20px; }
+    button { margin: 5px; padding: 8px 14px; border-radius: 8px; }
+    #resultado { margin-top: 20px; border-top: 1px solid #ccc; padding-top: 15px; }
+  </style>
 </head>
 <body>
+  <h1>Ejercicios Interactivos de JavaScript</h1>
+  <p>Haz clic en el ejercicio que deseas ejecutar:</p>
 
-<h1>12 Ejercicios en JavaScript</h1>
-<p>Haz clic en cada botón y sigue las instrucciones.</p>
-
-<!-- Botones -->
-<div>
-  <button onclick="ej1()">1. Crear Map</button>
-  <button onclick="ej2()">2. Contar números</button>
-  <button onclick="ej3()">3. Intercambiar Map</button>
-  <button onclick="ej4()">4. Cambiar ciudad</button>
-  <button onclick="ej5()">5. Propiedades objeto</button>
-  <button onclick="ej6()">6. EquipoFutbol</button>
-  <button onclick="ej7()">7. CuentaBancaria</button>
-  <button onclick="ej8()">8. Herencia</button>
-  <button onclick="ej9()">9. Selección DOM</button>
-  <button onclick="ej10()">10. Modificar H1</button>
-  <button onclick="ej11()">11. Lista dinámica</button>
-  <button onclick="ej12()">12. Info de DIV</button>
-</div>
-
-<div id="salida"><b>Salida:</b><br></div>
+  <div id="menu"></div>
+  <div id="resultado"></div>
 
 <script>
-function limpiarSalida() {
-  document.getElementById("salida").innerHTML = "<b>Salida:</b><br>";
-}
-function imprimir(texto) {
-  document.getElementById("salida").innerHTML += texto + "<br>";
+const salida = document.getElementById("resultado");
+function limpiar() { salida.innerHTML = ""; }
+function escribir(texto) { salida.innerHTML += texto + "<br>"; }
+
+
+for (let i = 1; i <= 12; i++) {
+  const btn = document.createElement("button");
+  btn.textContent = "Ejercicio " + i;
+  btn.onclick = () => ejecutar(i);
+  document.getElementById("menu").appendChild(btn);
 }
 
-function ej1() {
-  limpiarSalida();
-  const claves = prompt("Ingresa las claves separadas por coma:").split(",");
-  const valores = prompt("Ingresa los valores separados por coma:").split(",");
+
+function ejecutar(n) {
+  limpiar();
+  switch(n) {
+    case 1: ejercicio1(); break;
+    case 2: ejercicio2(); break;
+    case 3: ejercicio3(); break;
+    case 4: ejercicio4(); break;
+    case 5: ejercicio5(); break;
+    case 6: ejercicio6(); break;
+    case 7: ejercicio7(); break;
+    case 8: ejercicio8(); break;
+    case 9: ejercicio9(); break;
+    case 10: ejercicio10(); break;
+    case 11: ejercicio11(); break;
+    case 12: ejercicio12(); break;
+  }
+}
+
+
+function ejercicio1() {
+  const n = parseInt(prompt("¿Cuántos pares clave-valor?"));
+  const claves = [], valores = [];
+  for (let i = 0; i < n; i++) {
+    claves.push(prompt("Clave " + (i+1) + ":"));
+    valores.push(prompt("Valor " + (i+1) + ":"));
+  }
   const mapa = new Map();
-  for (let i = 0; i < claves.length; i++) mapa.set(claves[i].trim(), valores[i]?.trim() || "");
-  imprimir("<h3>Ejercicio 1</h3>");
-  mapa.forEach((v, k) => imprimir(`${k}: ${v}`));
+  claves.forEach((c, i) => mapa.set(c, valores[i]));
+  escribir("Map creado: " + JSON.stringify(Object.fromEntries(mapa)));
 }
 
-function ej2() {
-  limpiarSalida();
-  const numeros = prompt("Ingresa números separados por coma:").split(",").map(Number);
-  const mapa = new Map();
-  for (const n of numeros) mapa.set(n, (mapa.get(n) || 0) + 1);
-  imprimir("<h3>Ejercicio 2</h3>");
-  mapa.forEach((v, k) => imprimir(`${k} aparece ${v} veces`));
+
+function ejercicio2() {
+  const arr = prompt("Números separados por comas:").split(",").map(Number);
+  const conteo = new Map();
+  arr.forEach(n => conteo.set(n, (conteo.get(n) || 0) + 1));
+  escribir("Conteo: " + JSON.stringify(Object.fromEntries(conteo)));
 }
 
-function ej3() {
-  limpiarSalida();
-  const entradas = prompt("Ingresa pares clave:valor separados por coma (ej: a:1,b:2):").split(",");
-  const original = new Map();
-  for (const e of entradas) {
-    const [clave, valor] = e.split(":");
-    original.set(clave.trim(), valor.trim());
+
+function ejercicio3() {
+  const n = parseInt(prompt("¿Cuántos pares clave-valor?"));
+  const map = new Map();
+  for (let i = 0; i < n; i++) {
+    let clave = prompt("Clave " + (i+1) + ":");
+    let valor = prompt("Valor " + (i+1) + ":");
+    map.set(clave, valor);
   }
   const invertido = new Map();
-  for (const [k, v] of original) invertido.set(v, k);
-  imprimir("<h3>Ejercicio 3</h3>");
-  invertido.forEach((v, k) => imprimir(`${k} → ${v}`));
+  for (let [k, v] of map) invertido.set(v, k);
+  escribir("Map original: " + JSON.stringify(Object.fromEntries(map)));
+  escribir("Map invertido: " + JSON.stringify(Object.fromEntries(invertido)));
 }
 
-function ej4() {
-  limpiarSalida();
+
+function ejercicio4() {
   const persona = {
     nombre: prompt("Nombre:"),
-    edad: prompt("Edad:"),
+    edad: parseInt(prompt("Edad:")),
     ciudadResidencia: prompt("Ciudad actual:")
   };
-  const nueva = prompt("Nueva ciudad de residencia:");
+  escribir("Ciudad actual: " + persona.ciudadResidencia);
+  const nueva = prompt("Nueva ciudad:");
   persona.ciudadResidencia = nueva;
-  imprimir("<h3>Ejercicio 4</h3>");
-  for (const prop in persona) imprimir(`${prop}: ${persona[prop]}`);
+  escribir("Ciudad actualizada: " + persona.ciudadResidencia);
 }
 
-function ej5() {
-  limpiarSalida();
-  const objeto = {};
-  let continuar = true;
-  while (continuar) {
-    const clave = prompt("Propiedad (deja vacío para terminar):");
-    if (!clave) break;
-    const valor = prompt(`Valor para ${clave}:`);
-    objeto[clave] = valor;
+
+function ejercicio5() {
+  const obj = {};
+  const n = parseInt(prompt("¿Cuántas propiedades deseas agregar?"));
+  for (let i = 0; i < n; i++) {
+    const clave = prompt("Propiedad " + (i+1) + ":");
+    const valor = prompt("Valor:");
+    obj[clave] = valor;
   }
-  let contador = 0;
-  imprimir("<h3>Ejercicio 5</h3>");
-  for (const prop in objeto) {
-    imprimir(`${prop}: ${objeto[prop]}`);
-    contador++;
+  let cont = 0;
+  for (let prop in obj) {
+    escribir(`${prop}: ${obj[prop]}`);
+    cont++;
   }
-  imprimir(`Total de propiedades: ${contador}`);
+  escribir("Total de propiedades: " + cont);
 }
 
-function ej6() {
-  limpiarSalida();
+
+
+function ejercicio6() {
   class EquipoFutbol {
-    constructor(nombre, ciudad) {
-      this.nombre = nombre;
-      this.ciudad = ciudad;
-    }
-    saludar() { return `Hola, somos el ${this.nombre} de ${this.ciudad}!`; }
+    constructor(nombre, ciudad) { this.nombre = nombre; this.ciudad = ciudad; }
+    saludar() { return `¡Hola! Somos ${this.nombre} de ${this.ciudad}`; }
   }
-  const nombre = prompt("Nombre del equipo:");
-  const ciudad = prompt("Ciudad:");
-  const eq = new EquipoFutbol(nombre, ciudad);
-  imprimir("<h3>Ejercicio 6</h3>");
-  imprimir(eq.saludar());
+  const eq = new EquipoFutbol(prompt("Nombre del equipo:"), prompt("Ciudad:"));
+  escribir(eq.saludar());
 }
 
-function ej7() {
-  limpiarSalida();
+
+
+function ejercicio7() {
   class CuentaBancaria {
-    constructor(titular, saldo = 0) {
-      this.titular = titular;
-      this.saldo = saldo;
+    constructor(titular, saldo) { this.titular = titular; this.saldo = saldo; }
+    depositar(monto){ this.saldo+=monto; return `Nuevo saldo: ${this.saldo}`; }
+    retirar(monto){ 
+      if(monto<=this.saldo){ this.saldo-=monto; return `Nuevo saldo: ${this.saldo}`;}
+      else return "Fondos insuficientes.";
     }
-    depositar(monto) { this.saldo += monto; }
-    retirar(monto) { this.saldo -= monto; }
   }
-  const titular = prompt("Titular de la cuenta:");
-  const saldo = parseFloat(prompt("Saldo inicial:"));
-  const cuenta = new CuentaBancaria(titular, saldo);
-  cuenta.depositar(parseFloat(prompt("Monto a depositar:")));
-  cuenta.retirar(parseFloat(prompt("Monto a retirar:")));
-  imprimir("<h3>Ejercicio 7</h3>");
-  imprimir(`Titular: ${cuenta.titular}`);
-  imprimir(`Saldo final: ${cuenta.saldo}`);
+  const c = new CuentaBancaria(prompt("Titular:"), parseFloat(prompt("Saldo inicial:")));
+  escribir(c.depositar(parseFloat(prompt("Monto a depositar:"))));
+  escribir(c.retirar(parseFloat(prompt("Monto a retirar:"))));
 }
 
-function ej8() {
-  limpiarSalida();
+
+
+function ejercicio8() {
   class Persona {
-    constructor(nombre, edad, ciudad) {
-      this.nombre = nombre;
-      this.edad = edad;
-      this.ciudad = ciudad;
-    }
-    toString() { return `${this.nombre} (${this.edad}) - ${this.ciudad}`; }
+    constructor(nombre, edad, ciudad){ this.nombre=nombre; this.edad=edad; this.ciudad=ciudad; }
+    toString(){ return `${this.nombre} (${this.edad} años, ${this.ciudad})`; }
   }
   class Estudiante extends Persona {
-    constructor(nombre, edad, ciudad, carrera, promedio) {
-      super(nombre, edad, ciudad);
-      this.carrera = carrera;
-      this.promedio = promedio;
-    }
-    estudiar() { return `${this.nombre} estudia ${this.carrera}`; }
-    toString() { return `Estudiante: ${super.toString()} - ${this.carrera}`; }
+    constructor(n,e,c,car,prom){ super(n,e,c); this.carrera=car; this.promedio=prom; }
+    toString(){ return super.toString()+` - ${this.carrera} (${this.promedio})`; }
   }
   class Profesor extends Persona {
-    constructor(nombre, edad, ciudad, curso, experiencia) {
-      super(nombre, edad, ciudad);
-      this.curso = curso;
-      this.experiencia = experiencia;
-    }
-    enseñar() { return `${this.nombre} enseña ${this.curso}`; }
-    toString() { return `Profesor: ${super.toString()} - ${this.curso}`; }
+    constructor(n,e,c,esp,exp){ super(n,e,c); this.especialidad=esp; this.experiencia=exp; }
+    toString(){ return super.toString()+` - Prof. ${this.especialidad}, ${this.experiencia} años exp.`; }
   }
-  const e = new Estudiante(prompt("Nombre estudiante:"), 20, "Lima", "Ingeniería", 17);
-  const p = new Profesor(prompt("Nombre profesor:"), 40, "Arequipa", "Programación", 10);
-  const lista = [e, p];
-  imprimir("<h3>Ejercicio 8</h3>");
-  lista.forEach(x => imprimir(x.toString()));
+  const est = new Estudiante(prompt("Nombre est:"), +prompt("Edad:"), prompt("Ciudad:"), prompt("Carrera:"), +prompt("Promedio:"));
+  const prof = new Profesor(prompt("Nombre prof:"), +prompt("Edad:"), prompt("Ciudad:"), prompt("Especialidad:"), +prompt("Años exp:"));
+  [est,prof].forEach(p => escribir(p.toString()));
 }
 
-function ej9() {
-  limpiarSalida();
-  document.body.innerHTML += `
-    <p id="p1">Primer párrafo</p>
-    <p class="comun">Segundo párrafo</p>
-    <p class="comun">Tercer párrafo</p>`;
-  imprimir("<h3>Ejercicio 9</h3>");
-  imprimir("Resultados en consola (F12)");
-  console.log("Por id:", document.getElementById("p1"));
-  console.log("Por etiqueta:", document.getElementsByTagName("p"));
-  console.log("Por clase:", document.getElementsByClassName("comun"));
+
+
+function ejercicio9() {
+  salida.innerHTML = `<p id="p1" class="parrafo">Primer</p>
+                      <p class="parrafo">Segundo</p>
+                      <p class="parrafo">Tercero</p>`;
+  const id = document.getElementById("p1");
+  const clase = document.getElementsByClassName("parrafo");
+  escribir("Elemento por ID: " + id.textContent);
+  escribir("Total por clase: " + clase.length);
 }
 
-function ej10() {
-  limpiarSalida();
-  document.body.innerHTML += `<h1 id='titulo'>Texto original</h1>`;
+
+
+function ejercicio10() {
+  salida.innerHTML = '<h1 id="titulo">Título original</h1>';
   const h1 = document.getElementById("titulo");
-  h1.textContent = "DOM modificado con JavaScript";
-  h1.style.color = "red";
-  h1.style.fontSize = "28px";
-  imprimir("<h3>Ejercicio 10</h3>");
-  imprimir("Título modificado (ver en pantalla).");
+  h1.textContent = "Título cambiado por JavaScript";
+  h1.style.color = "blue";
 }
 
-function ej11() {
-  limpiarSalida();
-  document.body.innerHTML += `
-    <ul id="lista">
-      <li>Elemento 1</li>
-      <li>Elemento 2</li>
-      <li>Elemento 3</li>
-    </ul>`;
-  const ul = document.getElementById("lista");
+
+
+function ejercicio11() {
+  const ul = document.createElement("ul");
+  const n = parseInt(prompt("¿Cuántos elementos?"));
+  for(let i=0;i<n;i++){
+    const li=document.createElement("li");
+    li.textContent=prompt("Texto "+(i+1)+":");
+    ul.appendChild(li);
+  }
+  salida.appendChild(ul);
   const nuevo = document.createElement("li");
-  nuevo.textContent = "Elemento 4";
+  nuevo.textContent = prompt("Texto del nuevo elemento:");
   ul.appendChild(nuevo);
-  ul.removeChild(ul.children[1]);
-  imprimir("<h3>Ejercicio 11</h3>");
-  imprimir("Agregado elemento 4, eliminado el 2.");
 }
 
-function ej12() {
-  limpiarSalida();
-  document.body.innerHTML += `
-    <div id="contenedor">
-      <p>Texto 1</p>
-      <p>Texto 2</p>
-    </div>`;
-  const div = document.getElementById("contenedor");
-  imprimir("<h3>Ejercicio 12</h3>");
-  imprimir("Ver consola (F12) para detalles.");
+
+
+function ejercicio12() {
+  const div = document.createElement("div");
+  div.innerHTML = "<p>Primer hijo</p><span>Segundo</span><b>Tercero</b>";
+  salida.appendChild(div);
   console.log("Padre:", div.parentElement);
-  console.log("Primer hijo:", div.firstElementChild);
-  console.log("Último hijo:", div.lastElementChild);
   console.log("Hijos:", div.childNodes);
+  escribir("Revisa la consola (F12 → Console)");
 }
 </script>
 </body>
